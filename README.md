@@ -1,3 +1,5 @@
+![Illustration: domains of up and down spins in an Ising model](assets/banner.jpg)
+
 # Ising model by Monte Carlo
 
 **Course project, third year of the Bachelor in Physics.**
