@@ -16,15 +16,22 @@ A ferromagnetic Ising model simulated with the Metropolis algorithm. The project
 * Runs 1,000 sweeps to reach equilibrium, then 10,000 sweeps of measurements at each temperature.
 * Plots the magnetisation, the Binder cumulant and the specific heat against temperature.
 
-## Known issue
+## Correction (2026)
 
-The report finds a critical temperature near 2.25, close to the square lattice (2.269). The Lieb lattice should give about 1.308. The cause is in `sweep`: half of the sites only see their diagonal neighbours, so they behave like an ordinary square lattice. The code is left as submitted.
+The report finds a critical temperature near 2.25, the value of the ordinary square lattice (2.269). For the Lieb lattice, the exact value is 1.308. The original code made half of the sites see only their diagonal neighbours, so they behaved like a square lattice.
+
+[`lieb/`](lieb) is a new simulation with the right neighbours. The transition now appears where it should: the Binder cumulants cross at 1.29, within 2% of the exact value.
+
+![Magnetisation, Binder cumulant and specific heat of the corrected simulation. The transition is at the exact critical temperature](assets/lieb.png)
+
+The sampler was also checked against the exact answer on a small lattice of 12 spins. The original report and code are left as submitted.
 
 ## Run it
 
 ```bash
 pip install numpy matplotlib
-python ising_metropolis.py
+python ising_metropolis.py        # original project
+cd lieb && python critical.py     # corrected simulation, about 2 minutes
 ```
 
 It is written in plain Python loops, so a full run is slow. Use smaller `Sizes` for a quick test.
